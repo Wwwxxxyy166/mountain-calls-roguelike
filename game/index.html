@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<!--
+  WHEN THE MOUNTAIN CALLS: an original ASCII roguelike.
+  One @ crosses a seeded pass of nine connected regions on keyboard turns.
+  Each seed sets one quest (recover a relic / break a curse / drive out a
+  beast), a true clue stone points the way, and gear found in the pass
+  answers named dangers: lantern vs cave dark, crampons vs lake ice, rope
+  vs the ridge cliff, cloak vs the cold, silver bell vs curse and beast.
+  Ordinary encounters are tactical: wolves flank for pack damage, lynxes
+  ambush from hiding, wraiths shoot down sight-lines you break with pines
+  and rock, yetis knock you back on a slow clock, acolytes heal and must
+  be reached first; ice slides, snow slows, crevasses swallow the shoved.
+  Taking the quest raises a storm that changes the pass for the walk home.
+  Death ends the run and reports its outcome. All art is ASCII drawn in
+  code; no libraries, no network, no external assets.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b111c; color: #dbe4f0;
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace; overflow: hidden; }
+  #wrap { display: flex; height: calc(100% - 100px); }
+  #map { flex: none; align-self: flex-start; background: #101826; }
+  #panel { flex: 1; min-width: 300px; padding: 10px 14px; overflow: hidden;
+    border-left: 2px solid #2b3a52; font-size: 13.5px; line-height: 1.32; }
+  #panel h1 { font-size: 18.5px; margin: 0; letter-spacing: 0.5px; color: #ffd76a; white-space: nowrap; }
+  .sub { color: #93a5bd; margin-bottom: 6px; }
+  .storm { color: #9fdcff; font-weight: bold; }
+  .region { font-size: 17px; font-weight: bold; color: #fff; }
+  .blurb { color: #a9bcd4; margin-bottom: 6px; }
+  .minimap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; margin-bottom: 6px; }
+  .mm { border: 1px solid #2b3a52; border-radius: 4px; padding: 1px 5px;
+    font-size: 11.5px; color: #7e90a9; white-space: nowrap; overflow: hidden; }
+  .mm.seen { color: #c6d4e6; }
+  .mm.here { background: #ffd76a; color: #1a1408; font-weight: bold; border-color: #ffd76a; }
+  .quest { background: #16233a; border-left: 4px solid #ff5ce1; padding: 5px 8px; margin-bottom: 5px; }
+  .clue { background: #241d10; border-left: 4px solid #ffe9a8; padding: 5px 8px; margin-bottom: 6px;
+    font-size: 12.5px; }
+  .stats { margin-bottom: 6px; }
+  .bar { display: inline-block; width: 150px; height: 10px; background: #22314a;
+    border-radius: 3px; vertical-align: middle; overflow: hidden; }
+  .bar span { display: block; height: 100%; }
+  .pack { color: #ffe9a8; margin-top: 2px; }
+  .gear { margin-bottom: 5px; font-size: 12.5px; line-height: 1.28; }
+  .gear .have { color: #8dff9a; }
+  .gear .lack { color: #7e90a9; }
+  .threat { background: #33151a; border-left: 4px solid #ff5c5c; padding: 5px 8px;
+    margin-bottom: 6px; font-size: 12.5px; }
+  .threat.calm { background: #12261a; border-left-color: #3f9e5f; }
+  .keys { color: #93a5bd; font-size: 12px; }
+  .credits { color: #5f7189; font-size: 11.5px; margin-top: 4px; }
+  #log { height: 100px; padding: 7px 16px; border-top: 2px solid #2b3a52;
+    font-size: 14.5px; line-height: 1.42; overflow: hidden; background: #0d1522; }
+  .log-warn { color: #ffb35c; } .log-bad { color: #ff7a5c; }
+  .log-good { color: #8dff9a; } .log-clue { color: #ffe9a8; }
+  .log-region { color: #9fdcff; font-weight: bold; }
+  #overlay { position: fixed; inset: 0; display: none; align-items: center;
+    justify-content: center; background: rgba(5, 9, 16, 0.82); z-index: 5; }
+  .card { max-width: 760px; max-height: 94%; overflow: hidden; background: #101b2c;
+    border: 2px solid #ffd76a; border-radius: 10px; padding: 22px 34px;
+    font-size: 16px; line-height: 1.5; text-align: center; }
+  .card h1 { color: #ffd76a; letter-spacing: 2px; margin: 6px 0; font-size: 30px; }
+  .card .tag { color: #a9bcd4; }
+  .card .big { font-size: 19px; color: #fff; }
+  .mountain { color: #9fdcff; font-size: 17px; line-height: 1.25; margin: 0; }
+  .summary { margin: 12px auto; border-collapse: collapse; text-align: left; font-size: 16px; }
+  .summary td { padding: 3px 18px 3px 0; }
+  .summary td:first-child { color: #93a5bd; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="map" aria-label="ASCII map of the mountain pass; you are @"></canvas>
+  <aside id="panel"></aside>
+</div>
+<div id="log" role="status" aria-live="polite"></div>
+<div id="overlay"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
